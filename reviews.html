@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas - The Rebel Flame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/reviews.css">
+</head>
+<body>
+    <video class="reviews-fire-bg" autoplay muted loop playsinline aria-hidden="true">
+        <source src="https://therebelflame.com/wp-content/uploads/2026/02/fuego.mp4" type="video/mp4">
+    </video>
+    <div class="reviews-fire-overlay" aria-hidden="true"></div>
+
+    <div class="reviews-lang-switcher" aria-label="Selector de idioma">
+        <button class="reviews-lang-btn active" type="button" data-lang="es" aria-label="Español">
+            <img src="https://flagcdn.com/w40/es.png" alt="Español">
+        </button>
+        <button class="reviews-lang-btn" type="button" data-lang="en" aria-label="English">
+            <img src="https://flagcdn.com/w40/gb.png" alt="English">
+        </button>
+    </div>
+
+    <div class="reviews-glow reviews-glow-top"></div>
+    <div class="reviews-glow reviews-glow-bottom"></div>
+
+    <main class="reviews-page">
+        <header class="reviews-hero">
+            <a class="back-link" href="./index.html" aria-label="Volver al inicio" data-i18n-aria-label="back-home-aria">
+                <img class="back-logo" src="https://therebelflame.com/wp-content/uploads/2026/02/cropped-LOGOWEB-1-scaled-1.png" alt="The Rebel Flame">
+            </a>
+            <p class="reviews-kicker">THE REBEL FLAME</p>
+            <h1 data-i18n="hero-title">Reseñas de clientes</h1>
+            <p class="reviews-subtitle" data-i18n="hero-subtitle">Opiniones reales de quienes visitaron The Rebel Flame.</p>
+        </header>
+
+        <section class="reviews-shell">
+            <section class="reviews-toolbar">
+                <label data-i18n="sort-label">
+                    Ordenar
+                    <select id="sortSelect">
+                        <option value="recent" data-i18n="sort-recent">Más recientes</option>
+                        <option value="best" data-i18n="sort-best">Mejor valoradas</option>
+                        <option value="worst" data-i18n="sort-worst">Peor valoradas</option>
+                        <option value="oldest" data-i18n="sort-oldest">Más antiguas</option>
+                    </select>
+                </label>
+
+                <label data-i18n="filter-label">
+                    Filtro
+                    <select id="ratingFilter">
+                        <option value="all" data-i18n="filter-all">Todas</option>
+                        <option value="excellent" data-i18n="filter-excellent">Excelente</option>
+                        <option value="normal" data-i18n="filter-normal">Normal</option>
+                        <option value="bad" data-i18n="filter-bad">Pésimo</option>
+                    </select>
+                </label>
+
+                <label class="search-box" data-i18n="search-label">
+                    Buscar
+                    <input id="searchInput" type="text" placeholder="Buscar en comentarios" data-i18n-placeholder="search-placeholder">
+                </label>
+            </section>
+
+            <section class="reviews-stats" id="reviewsStats"></section>
+            <section class="reviews-list" id="reviewsList"></section>
+        </section>
+
+        <div class="reviews-actions">
+            <a class="btn-review-action" id="reserveBtn" href="#" data-i18n="reserve-btn">Reservar mesa</a>
+            <a class="btn-review-action btn-review-outline" href="./menu.html" data-i18n="menu-btn">Ver carta</a>
+        </div>
+    </main>
+
+    <div class="reviews-call-glass" id="reviewsCallGlass" aria-hidden="true">
+        <div class="reviews-glass-content" role="dialog" aria-modal="true" aria-labelledby="reviewsCallTitle">
+            <h4 id="reviewsCallTitle" data-i18n="call-title">Llamar a The Rebel Flame</h4>
+            <p class="reviews-phone">+34 600 12 34 56</p>
+            <a class="btn-review-action" href="tel:+34600123456" data-i18n="call-btn">Llamar ahora</a>
+            <button class="btn-review-action btn-review-outline" id="closeCallModal" type="button" data-i18n="close-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="./assets/reviews.js"></script>
+</body>
+</html>
