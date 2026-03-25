@@ -135,7 +135,12 @@
             reviewModalScrollTop = window.scrollY || document.documentElement.scrollTop || 0;
             document.documentElement.classList.add("review-modal-open");
             document.body.classList.add("review-modal-open");
-            document.body.style.top = "-" + reviewModalScrollTop + "px";
+
+            if (window.innerWidth >= 768) {
+                document.body.classList.add("review-modal-fixed");
+                document.body.style.top = "-" + reviewModalScrollTop + "px";
+            }
+
             reviewModalLocked = true;
         }
 
@@ -146,6 +151,7 @@
 
             document.documentElement.classList.remove("review-modal-open");
             document.body.classList.remove("review-modal-open");
+            document.body.classList.remove("review-modal-fixed");
             document.body.style.top = "";
             window.scrollTo(0, reviewModalScrollTop);
             reviewModalLocked = false;
