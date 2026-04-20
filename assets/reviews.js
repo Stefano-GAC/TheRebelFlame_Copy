@@ -7,7 +7,7 @@
     var searchInput = document.getElementById("searchInput");
     var listEl = document.getElementById("reviewsList");
     var statsEl = document.getElementById("reviewsStats");
-    var reserveBtn = document.getElementById("reserveBtn");
+    var callBtnTrigger = document.getElementById("callBtnTrigger");
     var callGlass = document.getElementById("reviewsCallGlass");
     var closeCallModalBtn = document.getElementById("closeCallModal");
     var langButtons = document.querySelectorAll(".reviews-lang-btn");
@@ -31,7 +31,6 @@
             filterBad: "Pésimo",
             searchLabel: "Buscar",
             searchPlaceholder: "Buscar en comentarios o nombres",
-            reserveBtn: "Reservar mesa",
             menuBtn: "Ver carta",
             callTitle: "Llamar a The Rebel Flame",
             callBtn: "Llamar ahora",
@@ -65,7 +64,6 @@
             filterBad: "Poor",
             searchLabel: "Search",
             searchPlaceholder: "Search comments or names",
-            reserveBtn: "Book a table",
             menuBtn: "View menu",
             callTitle: "Call The Rebel Flame",
             callBtn: "Call now",
@@ -280,8 +278,8 @@
     ratingFilter.addEventListener("change", refresh);
     searchInput.addEventListener("input", refresh);
 
-    if (reserveBtn) {
-        reserveBtn.addEventListener("click", function (event) {
+    if (callBtnTrigger) {
+        callBtnTrigger.addEventListener("click", function (event) {
             event.preventDefault();
             openCallModal();
         });

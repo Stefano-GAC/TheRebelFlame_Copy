@@ -100,20 +100,6 @@
             }
         }
 
-        function openReserveBox() {
-            var modal = document.getElementById("reserveGlass");
-            if (modal) {
-                modal.style.display = "flex";
-            }
-        }
-
-        function closeReserveBox() {
-            var modal = document.getElementById("reserveGlass");
-            if (modal) {
-                modal.style.display = "none";
-            }
-        }
-
         function openReviewBox() {
             document.getElementById("reviewGlass").style.display = "flex";
             lockReviewModalScroll();
@@ -172,8 +158,6 @@
 
                     if (action === "open-call") openCallBox();
                     if (action === "close-call") closeCallBox();
-                    if (action === "open-reserve") openReserveBox();
-                    if (action === "close-reserve") closeReserveBox();
                     if (action === "open-review") openReviewBox();
                     if (action === "close-review") closeReviewBox();
                     if (action === "close-success") closeSuccessBox();
@@ -751,11 +735,6 @@
                 "nosotros-text":      "Técnicas precisas, ingredientes seleccionados y una propuesta pensada para disfrutarse sin prisa.",
                 "nosotros-cta":       "¡Descubre lo que tenemos preparado para ti!",
                 "nosotros-btn":       "VER MENÚ",
-                "events-title":       "¡Reserva ahora!",
-                "events-lead":        "Creamos los mejores eventos. Diseñamos experiencias a medida con gastronomía de alto nivel.",
-                "events-card-title":  "¿Qué te ofrecemos?",
-                "events-card-text":   "Sabores que sorprenden y una atmósfera para quedarse.",
-                "events-reserve-btn": "Reserva tu mesa",
                 "contact-title":      "Visítanos",
                 "contact-sub":        "Ven a disfrutar fuego &amp; sabor en el corazón de Madrid.",
                 "contact-addr-label": "DIRECCIÓN",
@@ -764,9 +743,6 @@
                 "bar-call":           "Llamar ahora",
                 "call-glass-title":   "Llamar a The Rebel Flame",
                 "call-glass-btn":     "Llamar ahora",
-                "reserve-glass-title":"Elige cómo quieres reservar",
-                "reserve-whatsapp-btn":"Reservar por WhatsApp",
-                "reserve-call-btn":   "Llamada directa",
                 "close-btn":          "Cerrar",
                 "review-title":       "¿Cómo fue tu experiencia?",
                 "review-text":        "Tu opinión nos ayuda a mejorar cada día.",
@@ -785,7 +761,6 @@
                 "review-close":       "Cerrar",
                 "mob-call":           "Llamar ahora",
                 "mob-menu":           "Ver carta",
-                "mob-reserve":        "Reservar",
                 "mob-reviews":        "Reseñas",
                 "footer-rights":      "Todos los derechos &copy; 2026 - The Rebel Flame",
                 "footer-legal":       "Aviso Legal",
@@ -814,11 +789,6 @@
                 "nosotros-text":      "Precise techniques, selected ingredients and a menu designed to be enjoyed without rush.",
                 "nosotros-cta":       "Discover what we have in store for you!",
                 "nosotros-btn":       "VIEW MENU",
-                "events-title":       "Book now!",
-                "events-lead":        "We create the best events. We design tailor-made experiences with high-level gastronomy.",
-                "events-card-title":  "What do we offer?",
-                "events-card-text":   "Flavors that surprise and an atmosphere to stay in.",
-                "events-reserve-btn": "Book a table",
                 "contact-title":      "Visit us",
                 "contact-sub":        "Come enjoy fire &amp; flavor in the heart of Madrid.",
                 "contact-addr-label": "ADDRESS",
@@ -827,9 +797,6 @@
                 "bar-call":           "Call now",
                 "call-glass-title":   "Call The Rebel Flame",
                 "call-glass-btn":     "Call now",
-                "reserve-glass-title":"Choose how you want to book",
-                "reserve-whatsapp-btn":"Book via WhatsApp",
-                "reserve-call-btn":   "Direct call",
                 "close-btn":          "Close",
                 "review-title":       "How was your experience?",
                 "review-text":        "Your feedback helps us improve every day.",
@@ -848,7 +815,6 @@
                 "review-close":       "Close",
                 "mob-call":           "Call now",
                 "mob-menu":           "View menu",
-                "mob-reserve":        "Book",
                 "mob-reviews":        "Reviews",
                 "footer-rights":      "All rights reserved &copy; 2026 - The Rebel Flame",
                 "footer-legal":       "Legal Notice",
@@ -934,7 +900,7 @@
             var top = document.getElementById("marquee-cta-top");
             var bottom = document.getElementById("marquee-cta-bottom");
             if (!top || !bottom) return;
-            var es = "Ven ya! ✶ ";
+            var es = "¡Ven ya! ✶ ";
             var en = "Come now! ✶ ";
             var value = (lang === "en" ? en : es).repeat(40);
             top.textContent = value;

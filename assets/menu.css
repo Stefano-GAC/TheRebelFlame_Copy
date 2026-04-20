@@ -538,6 +538,7 @@
             font-family: 'Inter', sans-serif;
             font-weight: 300;
             font-size: 15px;
+            letter-spacing: 0.3px;
         }
 
         /* PRECIO (columna derecha estrecha) */
@@ -562,13 +563,6 @@
 
         .item:active {
             transform: scale(0.995);
-        }
-
-        .item-text {
-            font-family: 'Inter', sans-serif;
-            letter-spacing: 0.3px;
-            font-weight: 50;
-            font-size: 15px;
         }
 
         /* ===== FINAL CARD ===== */
@@ -623,225 +617,35 @@
             cursor: pointer;
         }
 
-        .dish-modal-content {
-            width: min(92vw, 760px);
-            border-radius: 24px;
-            padding: 18px;
-            text-align: left;
-            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
-            max-height: min(86vh, 900px);
+        .dish-hover-preview {
+            position: fixed;
+            top: var(--dish-hover-top, -9999px);
+            left: var(--dish-hover-left, -9999px);
+            width: clamp(240px, 24vw, 380px);
+            aspect-ratio: 16 / 10;
+            border-radius: 18px;
             overflow: hidden;
-            transform: translateY(24px) scale(0.96);
+            background: rgba(0, 0, 0, 0.18);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+            z-index: 2500;
+            pointer-events: none;
             opacity: 0;
-            transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .32s ease;
+            transform: translateY(6px) scale(0.98);
+            transition: opacity .12s ease, transform .12s ease;
         }
 
-        .dish-modal {
-            z-index: 2000;
-            padding: 24px;
-            background: rgba(12, 12, 12, 0.28);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-        }
-
-        .dish-modal.show .dish-modal-content {
-            transform: translateY(0) scale(1);
+        .dish-hover-preview.show {
             opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
-        .dish-modal-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .dish-modal-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .dish-modal-counter {
-            font-family: 'Inter', sans-serif;
-            font-size: 12px;
-            color: #666;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .dish-modal-title {
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 20px;
-            line-height: 1.2;
-        }
-
-        .dish-close-modal {
-            width: 36px;
-            height: 36px;
-            border: none;
-            border-radius: 999px;
-            background: #111;
-            color: #fff;
-            cursor: pointer;
-            padding: 0;
-            font-size: 24px;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .dish-image-wrap {
-            border-radius: 16px;
-            overflow: hidden;
-            background: #f1f1f1;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            min-height: 280px;
-            max-height: 70vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .dish-image {
+        .dish-hover-preview-image {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             object-position: center;
             display: block;
-            opacity: 0;
-            transform: scale(1.02);
-            transition: opacity .28s ease, transform .42s ease;
-        }
-
-        .dish-image.is-visible {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .dish-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border: none;
-            border-radius: 999px;
-            background: rgba(17, 17, 17, 0.72);
-            color: #fff;
-            cursor: pointer;
-            font-size: 30px;
-            line-height: 1;
-            padding: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background .2s ease, opacity .2s ease, transform .2s ease;
-            z-index: 2;
-        }
-
-        .dish-nav:hover {
-            background: rgba(17, 17, 17, 0.88);
-        }
-
-        .dish-nav:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-        }
-
-        .dish-nav-prev {
-            left: 14px;
-            text-indent: -1px;
-        }
-
-        .dish-nav-next {
-            right: 14px;
-            text-indent: 1px;
-        }
-
-        .dish-section-transition {
-            position: absolute;
-            inset: 0;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: linear-gradient(135deg, rgba(140, 4, 4, 0.9), rgba(203, 4, 11, 0.9));
-            color: #fff;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transform: scale(0.98);
-            transition: opacity .24s ease, transform .24s ease, visibility .24s ease;
-            pointer-events: none;
-            padding: 18px;
-            text-align: center;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .dish-section-block {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-        }
-
-        .dish-section-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 255, 255, 0.2);
-            font-size: 16px;
-        }
-
-        .dish-section-transition.show {
-            opacity: 1;
-            visibility: visible;
-            transform: scale(1);
-        }
-
-        .dish-section-from,
-        .dish-section-to {
-            font-weight: 700;
-            font-size: 16px;
-            line-height: 1.2;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-        }
-
-        .dish-section-arrow {
-            font-size: 24px;
-            line-height: 1;
-            animation: dishSectionArrowPulse 1s ease-in-out infinite;
-        }
-
-        @keyframes dishSectionArrowPulse {
-            0%, 100% {
-                transform: translateX(0);
-            }
-
-            50% {
-                transform: translateX(5px);
-            }
-        }
-
-        .dish-modal-hint {
-            margin-top: 10px;
-            color: #555;
-            font-size: 13px;
-            font-family: 'Inter', sans-serif;
+            background: rgba(0, 0, 0, 0.2);
         }
 
         /* ===== RESPONSIVE ===== */
@@ -876,44 +680,8 @@
 
         @media(max-width:768px) {
 
-    .dish-section-transition {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .dish-section-block {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .dish-section-arrow {
-        transform: rotate(90deg);
-        animation: none;
-    }
-
-    .dish-section-from,
-    .dish-section-to {
-        font-size: 16px;
-    }
-
-    .dish-modal {
-        padding: 16px;
-    }
-
-    .dish-modal-content {
-        width: 100%;
-        max-height: 84vh;
-    }
-
-    .dish-image-wrap {
-        aspect-ratio: 1 / 1;
-        min-height: 240px;
-    }
-
-    .dish-nav {
-        width: 40px;
-        height: 40px;
-        font-size: 28px;
+    .dish-hover-preview {
+        display: none;
     }
 
     .top-bar {
