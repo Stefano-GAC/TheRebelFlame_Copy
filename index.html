@@ -279,6 +279,60 @@ display=swap" rel="stylesheet">
     </a>
 
 </div>
+    <section class="focus-journey" id="focus-journey" aria-label="Ruta rápida">
+        <div class="focus-journey-inner">
+            <div class="focus-intro">
+                <p class="focus-kicker trf-body-text" data-i18n="focus-kicker">Ruta recomendada</p>
+                <h2 class="focus-title trf-script-title trf-script-title-tight" data-i18n="focus-title">Decide en segundos y disfruta más</h2>
+                <p class="focus-lead trf-body-text" data-i18n="focus-lead">Te guiamos con tres acciones clave para que encuentres lo importante sin perder tiempo.</p>
+            </div>
+
+            <div class="focus-grid">
+                <article class="focus-card focus-card-main">
+                    <h3 class="trf-body-text-strong" data-i18n="focus-main-title">Empieza por lo esencial</h3>
+                    <p class="trf-body-text" data-i18n="focus-main-text">La carta es el centro de la experiencia. Comienza por aquí y luego completa tu visita.</p>
+                    <div class="focus-actions">
+                        <a href="./menu.html" class="btn-main trf-body-text" data-progress-step="menu" data-i18n="focus-main-btn">Ver menú destacado</a>
+                        <a href="#contact-map" class="focus-link trf-body-text" data-progress-step="ubicacion" data-i18n="focus-secondary-btn">Ver ubicación</a>
+                    </div>
+                </article>
+
+                <article class="focus-card focus-card-urgency" id="urgencyCard" aria-live="polite">
+                    <p class="focus-urgency-label trf-body-text" data-i18n="urgency-label">Estado del servicio</p>
+                    <h3 class="focus-urgency-value trf-body-text-strong" id="urgencyMessage">Actualizando estado...</h3>
+                    <p class="focus-urgency-meta trf-body-text" id="urgencyMeta" data-i18n="urgency-meta">Horario en tiempo real de cocina.</p>
+                </article>
+
+                <article class="focus-card focus-card-progress">
+                    <h3 class="trf-body-text-strong" data-i18n="progress-title">Plan rápido (3 pasos)</h3>
+                    <p class="trf-body-text" data-i18n="progress-sub">Completa estos pasos para vivir la experiencia completa.</p>
+
+                    <div class="visit-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="visitProgressTrack">
+                        <span id="visitProgressBar"></span>
+                    </div>
+                    <p class="visit-progress-text trf-body-text" id="visitProgressText">0/3 completado</p>
+
+                    <div class="visit-steps" id="visitSteps">
+                        <a href="./menu.html" class="visit-step trf-body-text" data-progress-step="menu">
+                            <span class="visit-step-index">1</span>
+                            <span data-i18n="progress-step-menu">Explora la carta</span>
+                        </a>
+                        <a href="#contact-map" class="visit-step trf-body-text" data-progress-step="ubicacion">
+                            <span class="visit-step-index">2</span>
+                            <span data-i18n="progress-step-location">Revisa cómo llegar</span>
+                        </a>
+                        <a href="#review-section" class="visit-step trf-body-text" data-progress-step="review">
+                            <span class="visit-step-index">3</span>
+                            <span data-i18n="progress-step-review">Déjanos tu opinión</span>
+                        </a>
+                    </div>
+
+                    <button class="focus-reset trf-body-text" type="button" id="resetVisitPlan" data-i18n="progress-reset">Reiniciar plan</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- EXPERIENCIA RESTAURANTE -->
     <section class="restaurant-slider">
 
@@ -625,7 +679,7 @@ display=swap" rel="stylesheet">
     </div>
 
     <!-- PUNTÚANOS -->
-    <section class="review-section">
+    <section class="review-section" id="review-section">
         <h2 class="trf-script-title trf-script-title-tight" data-i18n="review-title">¿Cómo fue tu experiencia?</h2>
 
         <div class="review-faces">
@@ -646,6 +700,8 @@ display=swap" rel="stylesheet">
             <span data-i18n="review-list-btn">Ver reseñas</span>
         </a>
     </section>
+
+    <a href="./menu.html" class="floating-menu-cta trf-body-text-strong" id="floatingMenuCta" data-i18n="floating-cta">Ver menú ahora</a>
 
     <!-- MENÚ MÓVIL -->
     <div class="mobile-menu" id="mobileMenu">

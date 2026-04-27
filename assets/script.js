@@ -43,6 +43,10 @@
             const features = document.querySelector(".features");
             const trigger = document.querySelector(".section-text");
 
+            if (!features || !trigger) {
+                return;
+            }
+
             const observer = new IntersectionObserver(
                 ([entry]) => {
                     if (entry.isIntersecting) {
@@ -61,6 +65,7 @@
         /////////////////////////////////////////////////////////////////////////
 
         const langSwitcher = document.querySelector(".lang-switcher");
+    const mobileBar = document.getElementById("mobileBar");
 
         /* let lastScroll = 0; */
         window.addEventListener("scroll", () => {
@@ -726,6 +731,27 @@
                 "slide3-title":       "Ambiente refinado",
                 "slide3-text":        "Servicio atento en un espacio elegante y exclusivo.",
                 "gallery-btn":        "Ver galería",
+                "focus-kicker":       "Ruta recomendada",
+                "focus-title":        "Decide en segundos y disfruta más",
+                "focus-lead":         "Te guiamos con tres acciones clave para que encuentres lo importante sin perder tiempo.",
+                "focus-main-title":   "Empieza por lo esencial",
+                "focus-main-text":    "La carta es el centro de la experiencia. Comienza por aquí y luego completa tu visita.",
+                "focus-main-btn":     "Ver menú destacado",
+                "focus-secondary-btn": "Ver ubicación",
+                "urgency-label":      "Estado del servicio",
+                "urgency-meta":       "Horario en tiempo real de cocina.",
+                "urgency-open":       "Cocina abierta, cierra en {time}",
+                "urgency-closed":     "Ahora cerrado. Abrimos en {time}",
+                "urgency-open-meta":  "Te recomendamos pedir con margen para disfrutar sin prisa.",
+                "urgency-closed-meta": "Planifica tu visita para llegar en el primer turno.",
+                "progress-title":     "Plan rápido (3 pasos)",
+                "progress-sub":       "Completa estos pasos para vivir la experiencia completa.",
+                "progress-step-menu": "Explora la carta",
+                "progress-step-location": "Revisa cómo llegar",
+                "progress-step-review": "Déjanos tu opinión",
+                "progress-reset":     "Reiniciar plan",
+                "progress-status":    "{done}/{total} completado",
+                "floating-cta":       "Ver menú ahora",
                 "schedule-title":     "Horario",
                 "sch-mon-fri":        "Lunes – Viernes",
                 "sch-sat":            "Sábado",
@@ -780,6 +806,27 @@
                 "slide3-title":       "Refined atmosphere",
                 "slide3-text":        "Attentive service in an elegant and exclusive space.",
                 "gallery-btn":        "View gallery",
+                "focus-kicker":       "Recommended route",
+                "focus-title":        "Decide faster and enjoy more",
+                "focus-lead":         "Three clear actions help you find what matters without friction.",
+                "focus-main-title":   "Start with essentials",
+                "focus-main-text":    "The menu is the core of the experience. Start there, then complete your visit.",
+                "focus-main-btn":     "See featured menu",
+                "focus-secondary-btn": "See location",
+                "urgency-label":      "Service status",
+                "urgency-meta":       "Real-time kitchen schedule.",
+                "urgency-open":       "Kitchen is open, closing in {time}",
+                "urgency-closed":     "Closed now. Opens in {time}",
+                "urgency-open-meta":  "We recommend ordering with enough time to enjoy calmly.",
+                "urgency-closed-meta": "Plan your visit and arrive on the first service window.",
+                "progress-title":     "Quick plan (3 steps)",
+                "progress-sub":       "Complete these steps for the full experience.",
+                "progress-step-menu": "Explore the menu",
+                "progress-step-location": "Check how to get here",
+                "progress-step-review": "Leave your feedback",
+                "progress-reset":     "Reset plan",
+                "progress-status":    "{done}/{total} completed",
+                "floating-cta":       "View menu now",
                 "schedule-title":     "Opening hours",
                 "sch-mon-fri":        "Monday – Friday",
                 "sch-sat":            "Saturday",
@@ -822,6 +869,223 @@
             }
         };
 
+        var currentLang = localStorage.getItem("trf_lang") || "es";
+        var visitPlanStorageKey = "trf_visit_plan";
+        var visitPlanSteps = ["menu", "ubicacion", "review"];
+        var urgencyIntervalId = null;
+
+        function getTranslation(lang, key, fallback) {
+            var dict = i18n[lang] || i18n.es;
+            if (dict && dict[key] !== undefined) {
+                return dict[key];
+            }
+            if (i18n.es[key] !== undefined) {
+                return i18n.es[key];
+            }
+            return fallback || "";
+        }
+
+        function getVisitPlanState() {
+            try {
+                var stored = JSON.parse(localStorage.getItem(visitPlanStorageKey) || "{}");
+                var state = {};
+                visitPlanSteps.forEach(function (step) {
+                    state[step] = Boolean(stored[step]);
+                });
+                return state;
+            } catch (_err) {
+                return { menu: false, ubicacion: false, review: false };
+            }
+        }
+
+        function saveVisitPlanState(state) {
+            localStorage.setItem(visitPlanStorageKey, JSON.stringify(state));
+        }
+
+        function formatVisitProgressText(doneCount, totalCount, lang) {
+            var template = getTranslation(lang, "progress-status", "{done}/{total} completado");
+            return template
+                .replace("{done}", String(doneCount))
+                .replace("{total}", String(totalCount));
+        }
+
+        function renderVisitProgress(lang) {
+            var state = getVisitPlanState();
+            var doneCount = visitPlanSteps.reduce(function (acc, step) {
+                return acc + (state[step] ? 1 : 0);
+            }, 0);
+            var totalCount = visitPlanSteps.length;
+            var progressPercent = Math.round((doneCount / totalCount) * 100);
+
+            var progressBar = document.getElementById("visitProgressBar");
+            var progressText = document.getElementById("visitProgressText");
+            var progressTrack = document.getElementById("visitProgressTrack");
+
+            if (progressBar) {
+                progressBar.style.width = progressPercent + "%";
+            }
+
+            if (progressText) {
+                progressText.textContent = formatVisitProgressText(doneCount, totalCount, lang);
+            }
+
+            if (progressTrack) {
+                progressTrack.setAttribute("aria-valuenow", String(progressPercent));
+            }
+
+            document.querySelectorAll(".visit-step").forEach(function (stepElement) {
+                var stepName = stepElement.getAttribute("data-progress-step") || "";
+                stepElement.classList.toggle("completed", Boolean(state[stepName]));
+            });
+        }
+
+        function completeVisitStep(stepName) {
+            if (visitPlanSteps.indexOf(stepName) === -1) {
+                return;
+            }
+
+            var state = getVisitPlanState();
+            state[stepName] = true;
+            saveVisitPlanState(state);
+            renderVisitProgress(currentLang);
+        }
+
+        function bindVisitPlanTracking() {
+            document.querySelectorAll("[data-progress-step]").forEach(function (element) {
+                element.addEventListener("click", function () {
+                    var stepName = element.getAttribute("data-progress-step") || "";
+                    completeVisitStep(stepName);
+                });
+            });
+
+            var resetVisitPlanBtn = document.getElementById("resetVisitPlan");
+            if (resetVisitPlanBtn) {
+                resetVisitPlanBtn.addEventListener("click", function () {
+                    saveVisitPlanState({ menu: false, ubicacion: false, review: false });
+                    renderVisitProgress(currentLang);
+                });
+            }
+        }
+
+        function getMadridNow() {
+            return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
+        }
+
+        function getServiceWindow(dayIndex) {
+            if (dayIndex >= 1 && dayIndex <= 5) {
+                return { open: 18 * 60, close: 24 * 60 };
+            }
+
+            if (dayIndex === 6) {
+                return { open: 13 * 60, close: 25 * 60 };
+            }
+
+            return { open: 12 * 60, close: 23 * 60 };
+        }
+
+        function getNextOpeningMinutes(dayIndex, minutesNow) {
+            for (var offset = 0; offset <= 7; offset += 1) {
+                var candidateDay = (dayIndex + offset) % 7;
+                var candidateWindow = getServiceWindow(candidateDay);
+
+                if (offset === 0) {
+                    if (minutesNow < candidateWindow.open) {
+                        return candidateWindow.open - minutesNow;
+                    }
+                    continue;
+                }
+
+                return ((24 * 60 - minutesNow) + ((offset - 1) * 24 * 60) + candidateWindow.open);
+            }
+
+            return 0;
+        }
+
+        function formatMinutesLabel(totalMinutes, lang) {
+            var safeMinutes = Math.max(0, totalMinutes);
+            var hours = Math.floor(safeMinutes / 60);
+            var minutes = safeMinutes % 60;
+            if (lang === "en") {
+                if (hours === 0) {
+                    return minutes + "m";
+                }
+                return hours + "h " + minutes + "m";
+            }
+
+            if (hours === 0) {
+                return minutes + " min";
+            }
+            return hours + " h " + minutes + " min";
+        }
+
+        function updateUrgencyCard(lang) {
+            var urgencyCard = document.getElementById("urgencyCard");
+            var urgencyMessage = document.getElementById("urgencyMessage");
+            var urgencyMeta = document.getElementById("urgencyMeta");
+
+            if (!urgencyCard || !urgencyMessage || !urgencyMeta) {
+                return;
+            }
+
+            var madridNow = getMadridNow();
+            var day = madridNow.getDay();
+            var minutesNow = (madridNow.getHours() * 60) + madridNow.getMinutes();
+
+            var openNow = false;
+            var minutesToReference = 0;
+
+            if (day === 0 && minutesNow < 60) {
+                openNow = true;
+                minutesToReference = 60 - minutesNow;
+            } else {
+                var todayWindow = getServiceWindow(day);
+                openNow = minutesNow >= todayWindow.open && minutesNow < todayWindow.close;
+
+                if (openNow) {
+                    minutesToReference = todayWindow.close - minutesNow;
+                } else {
+                    minutesToReference = getNextOpeningMinutes(day, minutesNow);
+                }
+            }
+
+            var timeLabel = formatMinutesLabel(minutesToReference, lang);
+            var messageTemplate = openNow
+                ? getTranslation(lang, "urgency-open", "Cocina abierta, cierra en {time}")
+                : getTranslation(lang, "urgency-closed", "Ahora cerrado. Abrimos en {time}");
+            var metaTemplate = openNow
+                ? getTranslation(lang, "urgency-open-meta", "Te recomendamos pedir con margen para disfrutar sin prisa.")
+                : getTranslation(lang, "urgency-closed-meta", "Planifica tu visita para llegar en el primer turno.");
+
+            urgencyMessage.textContent = messageTemplate.replace("{time}", timeLabel);
+            urgencyMeta.textContent = metaTemplate;
+            urgencyCard.classList.toggle("is-open", openNow);
+            urgencyCard.classList.toggle("is-closed", !openNow);
+        }
+
+        function initializeFocusJourney() {
+            bindVisitPlanTracking();
+            renderVisitProgress(currentLang);
+            updateUrgencyCard(currentLang);
+
+            if (!urgencyIntervalId) {
+                urgencyIntervalId = window.setInterval(function () {
+                    updateUrgencyCard(currentLang);
+                }, 60000);
+            }
+
+            var floatingMenuCta = document.getElementById("floatingMenuCta");
+            if (!floatingMenuCta) {
+                return;
+            }
+
+            function updateFloatingCtaVisibility() {
+                floatingMenuCta.classList.toggle("show", window.scrollY > 360);
+            }
+
+            updateFloatingCtaVisibility();
+            window.addEventListener("scroll", updateFloatingCtaVisibility);
+        }
+
         function applyLang(lang) {
             var texts = i18n[lang] || i18n.es;
             document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -857,6 +1121,9 @@
             if (contactHeading && texts["contact-title"]) {
                 contactHeading.innerHTML = texts["contact-title"];
             }
+
+            renderVisitProgress(lang);
+            updateUrgencyCard(lang);
         }
 
         function getTranslatedUrl(url, lang) {
@@ -916,12 +1183,15 @@
         // El lang-switcher y los marquees ya están en el DOM aquí — se inicializa directamente.
         (function () {
             var savedLang = localStorage.getItem("trf_lang") || "es";
+            currentLang = savedLang;
             setMarqueeLanguage(savedLang);
+            initializeFocusJourney();
 
             document.querySelectorAll(".lang-switcher .lang-btn").forEach(function (btn) {
                 btn.classList.toggle("active", btn.dataset.lang === savedLang);
                 btn.addEventListener("click", function () {
                     var lang = this.dataset.lang || "es";
+                    currentLang = lang;
                     localStorage.setItem("trf_lang", lang);
                     setMarqueeLanguage(lang);
                     document.querySelectorAll(".lang-switcher .lang-btn").forEach(function (b) {
